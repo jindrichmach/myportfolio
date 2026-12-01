@@ -28,7 +28,7 @@ COPY api/ ./
 RUN composer dump-autoload --optimize --classmap-authoritative
 
 # ---------- Stage 3: runtime ----------
-FROM php:8.5-fpm-alpine AS runtime
+FROM php:8.6-fpm-alpine AS runtime
 
 COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
 
